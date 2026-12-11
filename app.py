@@ -28,8 +28,10 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 def get_db_connection():
-    conn = sqlite3.connect('gallery.db')
-    conn.row_factory = sqlite3.Row
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    DATABASE_PATH = os.path.join(BASE_DIR, 'gallery.db')
+
+    conn = sqlite3.connect(DATABASE_PATH)
     return conn
 
 def init_db():
